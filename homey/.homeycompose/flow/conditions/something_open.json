@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Something !{{is|is not}} open",
+    "de": "Etwas !{{ist|ist nicht}} offen"
+  },
+  "hint": {
+    "en": "A window, door or gate DomusVox knows about is open or tilted.",
+    "de": "Ein Fenster, eine Tür oder ein Tor, das DomusVox kennt, ist offen oder gekippt."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=house"
+    }
+  ]
+}

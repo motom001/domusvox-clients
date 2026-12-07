@@ -1,0 +1,415 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "de.domusvox",
+  "version": "0.1.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "esm": true,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "DomusVox",
+    "de": "DomusVox"
+  },
+  "description": {
+    "en": "Homes speak human: what DomusVox works out about your home, in Homey",
+    "de": "Homes speak human: was DomusVox über dein Zuhause herausfindet, in Homey"
+  },
+  "category": [
+    "tools"
+  ],
+  "brandColor": "#4f46e5",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "DomusVox"
+  },
+  "homepage": "https://github.com/motom001/domusvox",
+  "support": "https://github.com/motom001/domusvox-clients/issues",
+  "source": "https://github.com/motom001/domusvox-clients",
+  "bugs": {
+    "url": "https://github.com/motom001/domusvox-clients/issues"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "Maintenance became due",
+          "de": "Eine Wartung ist fällig geworden"
+        },
+        "tokens": [
+          {
+            "name": "due",
+            "type": "number",
+            "title": {
+              "en": "Maintenance due",
+              "de": "Fällige Wartungen"
+            },
+            "example": 1
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=house"
+          }
+        ],
+        "id": "maintenance_became_due"
+      },
+      {
+        "title": {
+          "en": "The house status changed",
+          "de": "Der Hausstatus hat sich geändert"
+        },
+        "tokens": [
+          {
+            "name": "status",
+            "type": "string",
+            "title": {
+              "en": "Status",
+              "de": "Status"
+            },
+            "example": {
+              "en": "Needs a look",
+              "de": "Bitte nachsehen"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=house"
+          }
+        ],
+        "id": "status_changed"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "Something !{{is|is not}} open",
+          "de": "Etwas !{{ist|ist nicht}} offen"
+        },
+        "hint": {
+          "en": "A window, door or gate DomusVox knows about is open or tilted.",
+          "de": "Ein Fenster, eine Tür oder ein Tor, das DomusVox kennt, ist offen oder gekippt."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=house"
+          }
+        ],
+        "id": "something_open"
+      },
+      {
+        "title": {
+          "en": "The house status !{{is|is not}}",
+          "de": "Der Hausstatus !{{ist|ist nicht}}"
+        },
+        "titleFormatted": {
+          "en": "The house status !{{is|is not}} [[status]]",
+          "de": "Der Hausstatus !{{ist|ist nicht}} [[status]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=house"
+          },
+          {
+            "type": "dropdown",
+            "name": "status",
+            "values": [
+              {
+                "id": "ok",
+                "title": {
+                  "en": "All fine",
+                  "de": "Alles in Ordnung"
+                }
+              },
+              {
+                "id": "attention",
+                "title": {
+                  "en": "Needs a look",
+                  "de": "Bitte nachsehen"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "status_is"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "House",
+        "de": "Haus"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "domusvox_status",
+        "alarm_contact",
+        "domusvox_open_windows",
+        "domusvox_tilted_windows",
+        "domusvox_open_doors",
+        "domusvox_open_gates",
+        "domusvox_lights_on",
+        "domusvox_unavailable",
+        "domusvox_maintenance_due",
+        "domusvox_next_maintenance"
+      ],
+      "capabilitiesOptions": {
+        "alarm_contact": {
+          "title": {
+            "en": "Something open",
+            "de": "Etwas offen"
+          },
+          "insights": false
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/house/assets/images/small.png",
+        "large": "/drivers/house/assets/images/large.png",
+        "xlarge": "/drivers/house/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "start",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "start",
+          "navigation": {
+            "next": "done"
+          }
+        },
+        {
+          "id": "done",
+          "template": "done"
+        }
+      ],
+      "id": "house"
+    },
+    {
+      "name": {
+        "en": "Room",
+        "de": "Raum"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "domusvox_open",
+        "domusvox_lights_on"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/room/assets/images/small.png",
+        "large": "/drivers/room/assets/images/large.png",
+        "xlarge": "/drivers/room/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "room"
+    }
+  ],
+  "capabilities": {
+    "domusvox_lights_on": {
+      "type": "number",
+      "title": {
+        "en": "Lights on",
+        "de": "Lichter an"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 0,
+      "min": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_maintenance_due": {
+      "type": "number",
+      "title": {
+        "en": "Maintenance due",
+        "de": "Fällige Wartungen"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 0,
+      "min": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_next_maintenance": {
+      "type": "string",
+      "title": {
+        "en": "Next maintenance",
+        "de": "Nächste Wartung"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_open": {
+      "type": "number",
+      "title": {
+        "en": "Open",
+        "de": "Offen"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 0,
+      "min": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_open_doors": {
+      "type": "number",
+      "title": {
+        "en": "Open doors",
+        "de": "Offene Türen"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 0,
+      "min": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_open_gates": {
+      "type": "number",
+      "title": {
+        "en": "Open gates",
+        "de": "Offene Tore"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 0,
+      "min": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_open_windows": {
+      "type": "number",
+      "title": {
+        "en": "Open windows",
+        "de": "Offene Fenster"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 0,
+      "min": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_status": {
+      "type": "enum",
+      "title": {
+        "en": "House status",
+        "de": "Hausstatus"
+      },
+      "getable": true,
+      "setable": false,
+      "values": [
+        {
+          "id": "ok",
+          "title": {
+            "en": "All fine",
+            "de": "Alles in Ordnung"
+          }
+        },
+        {
+          "id": "attention",
+          "title": {
+            "en": "Needs a look",
+            "de": "Bitte nachsehen"
+          }
+        }
+      ],
+      "uiComponent": "sensor",
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_tilted_windows": {
+      "type": "number",
+      "title": {
+        "en": "Tilted windows",
+        "de": "Gekippte Fenster"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 0,
+      "min": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_unavailable": {
+      "type": "number",
+      "title": {
+        "en": "Unreachable devices",
+        "de": "Nicht erreichbare Geräte"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 0,
+      "min": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capability.svg"
+    }
+  }
+}

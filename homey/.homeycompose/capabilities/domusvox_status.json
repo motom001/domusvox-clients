@@ -1,0 +1,27 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "House status",
+    "de": "Hausstatus"
+  },
+  "getable": true,
+  "setable": false,
+  "values": [
+    {
+      "id": "ok",
+      "title": {
+        "en": "All fine",
+        "de": "Alles in Ordnung"
+      }
+    },
+    {
+      "id": "attention",
+      "title": {
+        "en": "Needs a look",
+        "de": "Bitte nachsehen"
+      }
+    }
+  ],
+  "uiComponent": "sensor",
+  "icon": "/assets/capability.svg"
+}

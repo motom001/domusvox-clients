@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "The house status !{{is|is not}}",
+    "de": "Der Hausstatus !{{ist|ist nicht}}"
+  },
+  "titleFormatted": {
+    "en": "The house status !{{is|is not}} [[status]]",
+    "de": "Der Hausstatus !{{ist|ist nicht}} [[status]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=house"
+    },
+    {
+      "type": "dropdown",
+      "name": "status",
+      "values": [
+        { "id": "ok", "title": { "en": "All fine", "de": "Alles in Ordnung" } },
+        { "id": "attention", "title": { "en": "Needs a look", "de": "Bitte nachsehen" } }
+      ]
+    }
+  ]
+}

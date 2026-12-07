@@ -1,0 +1,48 @@
+<!-- Pairing with DomusVox: its address and the code from its Workbench. Also used to pair again (repair). -->
+<form id="pair" class="homey-form" autocomplete="off">
+  <p class="homey-form-group" data-i18n="pair.intro"></p>
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="url" data-i18n="pair.url"></label>
+    <input class="homey-form-input" id="url" type="text" inputmode="url" placeholder="http://192.168.1.20:8080" required />
+  </div>
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="code" data-i18n="pair.code"></label>
+    <input class="homey-form-input" id="code" type="text" placeholder="ABCD-EFGH" autocapitalize="characters" required />
+  </div>
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="home" data-i18n="pair.home"></label>
+    <input class="homey-form-input" id="home" type="text" />
+    <p class="homey-form-hint" data-i18n="pair.homeHint"></p>
+  </div>
+  <p id="error" class="homey-form-group" role="alert" style="color: var(--homey-color-danger, #d32f2f)"></p>
+  <button class="homey-button-primary-full" id="go" type="submit" data-i18n="pair.connect"></button>
+</form>
+<script type="text/javascript">
+  (function () {
+    var form = document.getElementById('pair');
+    var error = document.getElementById('error');
+    var go = document.getElementById('go');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      error.textContent = '';
+      go.disabled = true;
+      Homey.emit('pair', {
+        url: document.getElementById('url').value,
+        code: document.getElementById('code').value,
+        home: document.getElementById('home').value.trim(),
+      })
+        .then(function (result) {
+          go.disabled = false;
+          if (!result || !result.ok) {
+            error.textContent = (result && result.error) || Homey.__('pair.error.cannot_connect');
+            return;
+          }
+          Homey.nextView();
+        })
+        .catch(function (err) {
+          go.disabled = false;
+          error.textContent = err && err.message ? err.message : String(err);
+        });
+    });
+  })();
+</script>

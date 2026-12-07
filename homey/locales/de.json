@@ -1,0 +1,28 @@
+{
+  "pair": {
+    "intro": "Öffne in DomusVox die Werkbank, dann Tablets, dann „An die Hausautomation weitergeben“, gib einen Namen ein (zum Beispiel „Homey“) und wähle „Code anzeigen“.",
+    "url": "Adresse von DomusVox",
+    "code": "Code",
+    "home": "Zuhause (optional)",
+    "homeHint": "Nur wenn DomusVox mehrere Zuhause hat: die Kennung des gewünschten.",
+    "connect": "Verbinden",
+    "notPaired": "Füge zuerst das Haus hinzu: Es koppelt Homey mit DomusVox.",
+    "houseFirst": "Füge zuerst das Haus hinzu: Es koppelt Homey mit DomusVox. Danach erscheinen hier die Räume.",
+    "error": {
+      "cannot_connect": "DomusVox antwortet unter dieser Adresse nicht.",
+      "invalid_code": "Der Code stimmt nicht oder wurde schon benutzt. Lass dir in DomusVox einen neuen anzeigen.",
+      "no_such_home": "DomusVox hat mehrere Zuhause oder keins mit dieser Kennung. Gib die Kennung eines Zuhauses ein.",
+      "auth_failed": "DomusVox hat dieses Homey nicht angenommen. Lass dir in DomusVox einen neuen Code anzeigen."
+    }
+  },
+  "device": {
+    "houseName": "DomusVox {{home}}",
+    "unreachable": "DomusVox ist nicht erreichbar. Homey versucht es weiter.",
+    "pairAgain": "DomusVox kennt dieses Homey nicht mehr. Repariere das Haus-Gerät mit einem neuen Code.",
+    "notShared": "DomusVox teilt das nicht mehr."
+  },
+  "status": {
+    "ok": "Alles in Ordnung",
+    "attention": "Bitte nachsehen"
+  }
+}

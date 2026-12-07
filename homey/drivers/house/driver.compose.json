@@ -1,0 +1,70 @@
+{
+  "name": {
+    "en": "House",
+    "de": "Haus"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "domusvox_status",
+    "alarm_contact",
+    "domusvox_open_windows",
+    "domusvox_tilted_windows",
+    "domusvox_open_doors",
+    "domusvox_open_gates",
+    "domusvox_lights_on",
+    "domusvox_unavailable",
+    "domusvox_maintenance_due",
+    "domusvox_next_maintenance"
+  ],
+  "capabilitiesOptions": {
+    "alarm_contact": {
+      "title": {
+        "en": "Something open",
+        "de": "Etwas offen"
+      },
+      "insights": false
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "start",
+      "navigation": {
+        "next": "list_devices"
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "start",
+      "navigation": {
+        "next": "done"
+      }
+    },
+    {
+      "id": "done",
+      "template": "done"
+    }
+  ]
+}
