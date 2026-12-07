@@ -1,0 +1,11 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Next maintenance",
+    "de": "Nächste Wartung"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capability.svg"
+}

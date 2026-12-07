@@ -1,0 +1,16 @@
+{
+  "name": "de.domusvox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DomusVox for Homey",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test lib/*.test.js",
+    "validate": "homey app validate --level debug"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

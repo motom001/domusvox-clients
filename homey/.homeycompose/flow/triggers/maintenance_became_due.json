@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "Maintenance became due",
+    "de": "Eine Wartung ist fällig geworden"
+  },
+  "tokens": [
+    {
+      "name": "due",
+      "type": "number",
+      "title": {
+        "en": "Maintenance due",
+        "de": "Fällige Wartungen"
+      },
+      "example": 1
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=house"
+    }
+  ]
+}

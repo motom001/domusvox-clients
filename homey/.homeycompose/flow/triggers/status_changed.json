@@ -1,0 +1,27 @@
+{
+  "title": {
+    "en": "The house status changed",
+    "de": "Der Hausstatus hat sich geändert"
+  },
+  "tokens": [
+    {
+      "name": "status",
+      "type": "string",
+      "title": {
+        "en": "Status",
+        "de": "Status"
+      },
+      "example": {
+        "en": "Needs a look",
+        "de": "Bitte nachsehen"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=house"
+    }
+  ]
+}

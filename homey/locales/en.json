@@ -1,0 +1,28 @@
+{
+  "pair": {
+    "intro": "In DomusVox, open the Workbench, then Tablets, then Share with the smart home, enter a name (for example \"Homey\") and choose Show code.",
+    "url": "Address of DomusVox",
+    "code": "Code",
+    "home": "Home (optional)",
+    "homeHint": "Only if DomusVox keeps several homes: the id of the one to show.",
+    "connect": "Connect",
+    "notPaired": "Add the house first: it pairs Homey with DomusVox.",
+    "houseFirst": "Add the house first: it pairs Homey with DomusVox. Then the rooms appear here.",
+    "error": {
+      "cannot_connect": "DomusVox does not answer at this address.",
+      "invalid_code": "This code is wrong or was used already. Show a new one in DomusVox.",
+      "no_such_home": "DomusVox has several homes, or none with this id. Enter the id of one.",
+      "auth_failed": "DomusVox did not accept this Homey. Show a new code in DomusVox."
+    }
+  },
+  "device": {
+    "houseName": "DomusVox {{home}}",
+    "unreachable": "DomusVox is out of reach. Homey keeps trying.",
+    "pairAgain": "DomusVox no longer knows this Homey. Repair the house device with a new code.",
+    "notShared": "DomusVox no longer shares this."
+  },
+  "status": {
+    "ok": "All fine",
+    "attention": "Needs a look"
+  }
+}

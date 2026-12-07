@@ -1,0 +1,34 @@
+{
+  "id": "de.domusvox",
+  "version": "0.1.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "esm": true,
+  "runtime": "nodejs",
+  "platforms": ["local"],
+  "name": {
+    "en": "DomusVox",
+    "de": "DomusVox"
+  },
+  "description": {
+    "en": "Homes speak human: what DomusVox works out about your home, in Homey",
+    "de": "Homes speak human: was DomusVox über dein Zuhause herausfindet, in Homey"
+  },
+  "category": ["tools"],
+  "brandColor": "#4f46e5",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "DomusVox"
+  },
+  "homepage": "https://github.com/motom001/domusvox",
+  "support": "https://github.com/motom001/domusvox-clients/issues",
+  "source": "https://github.com/motom001/domusvox-clients",
+  "bugs": {
+    "url": "https://github.com/motom001/domusvox-clients/issues"
+  }
+}
