@@ -7,13 +7,17 @@ import {
   entriesByKey,
   hasRoom,
   houseValues,
+  hasTablet,
   languageOf,
+  maintenanceOf,
   nextMaintenance,
   normalizeCode,
   normalizeUrl,
   roomsOf,
   roomValues,
   SseParser,
+  tabletsOf,
+  tabletValues,
 } from './model.js';
 
 const entries = entriesByKey(ENTRIES);
@@ -34,8 +38,18 @@ test('rooms, sorted by name in the language of Homey', () => {
     { id: 'hall', name: 'Hall' },
     { id: 'kitchen', name: 'Küche' },
   ]);
-  assert.deepEqual(roomValues(entries, 'kitchen'), { domusvox_open: 1, domusvox_lights_on: 0 });
-  assert.deepEqual(roomValues(entries, 'hall'), { domusvox_open: 0, domusvox_lights_on: null });
+  assert.deepEqual(roomValues(entries, 'kitchen'), {
+    domusvox_open: 1,
+    domusvox_lights_on: 0,
+    domusvox_airing: 'air_now',
+    domusvox_mould: 'watch',
+  });
+  assert.deepEqual(roomValues(entries, 'hall'), {
+    domusvox_open: 0,
+    domusvox_lights_on: null,
+    domusvox_airing: null,
+    domusvox_mould: null,
+  });
   assert.ok(hasRoom(entries, 'hall'));
   assert.ok(!hasRoom(entries, 'attic'));
 });
@@ -71,4 +85,30 @@ test('address, code and language', () => {
   assert.equal(normalizeCode('abcd-efgh '), 'ABCDEFGH');
   assert.equal(languageOf('de'), 'de');
   assert.equal(languageOf('nl'), 'en');
+});
+
+test('rooms show airing advice and mould risk, the house counts them (#537)', () => {
+  assert.equal(roomValues(entries, 'kitchen').domusvox_airing, 'air_now');
+  assert.equal(roomValues(entries, 'kitchen').domusvox_mould, 'watch');
+  assert.equal(roomValues(entries, 'hall').domusvox_airing, null);
+  assert.equal(houseValues(entries, 'en').domusvox_rooms_to_air, 1);
+  assert.equal(houseValues(entries, 'en').domusvox_mould_risk_rooms, 0);
+});
+
+test('each tablet is its own device (#537)', () => {
+  assert.deepEqual(tabletsOf(entries), [{ id: 't1', name: 'Hall tablet' }]);
+  assert.deepEqual(tabletValues(entries, 't1'), {
+    domusvox_online: true,
+    measure_battery: 42,
+    domusvox_start_view: 'plan',
+  });
+  assert.equal(hasTablet(entries, 't1'), true);
+  assert.equal(hasTablet(entries, 't2'), false);
+});
+
+test('maintenance entries for the action card, soonest first', () => {
+  assert.deepEqual(maintenanceOf(entries, 'de'), [
+    { id: 'smoke', name: 'Rauchmelder', next: '2027-03-01', status: 'soon' },
+    { id: 'boiler', name: 'Boiler', next: '2027-09-15', status: null },
+  ]);
 });

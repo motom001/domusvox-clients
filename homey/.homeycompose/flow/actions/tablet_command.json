@@ -1,0 +1,48 @@
+{
+  "title": {
+    "en": "Send the tablet a command",
+    "de": "Dem Tablet einen Befehl schicken"
+  },
+  "titleFormatted": {
+    "en": "[[command]] the tablet",
+    "de": "Tablet: [[command]]"
+  },
+  "hint": {
+    "en": "Only for a tablet that is online. The hub needs the role Switch.",
+    "de": "Nur für ein Tablet, das online ist. Die Zentrale braucht die Rolle Schalten."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=tablet"
+    },
+    {
+      "type": "dropdown",
+      "name": "command",
+      "values": [
+        {
+          "id": "wake",
+          "title": {
+            "en": "Wake",
+            "de": "Aufwecken"
+          }
+        },
+        {
+          "id": "reload",
+          "title": {
+            "en": "Reload",
+            "de": "Neu laden"
+          }
+        },
+        {
+          "id": "start",
+          "title": {
+            "en": "Back to start",
+            "de": "Zurück zum Start"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -14,7 +14,9 @@
     "domusvox_lights_on",
     "domusvox_unavailable",
     "domusvox_maintenance_due",
-    "domusvox_next_maintenance"
+    "domusvox_next_maintenance",
+    "domusvox_rooms_to_air",
+    "domusvox_mould_risk_rooms"
   ],
   "capabilitiesOptions": {
     "alarm_contact": {

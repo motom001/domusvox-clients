@@ -1,0 +1,29 @@
+{
+  "title": {
+    "en": "Mark maintenance done",
+    "de": "Wartung als erledigt melden"
+  },
+  "titleFormatted": {
+    "en": "Mark [[entry]] done today",
+    "de": "[[entry]] heute als erledigt melden"
+  },
+  "hint": {
+    "en": "DomusVox notes it and works out the next date. The hub needs the role Switch.",
+    "de": "DomusVox trägt es ein und rechnet den nächsten Termin aus. Die Zentrale braucht die Rolle Schalten."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=house"
+    },
+    {
+      "type": "autocomplete",
+      "name": "entry",
+      "placeholder": {
+        "en": "Maintenance",
+        "de": "Wartung"
+      }
+    }
+  ]
+}

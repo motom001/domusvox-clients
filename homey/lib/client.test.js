@@ -3,7 +3,7 @@ import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { test } from 'node:test';
 
-import { DomusVoxClient, exportNow, pair } from './client.js';
+import { act, DomusVoxClient, exportNow, pair } from './client.js';
 import { ENTRIES } from './fixtures.js';
 
 /** A tiny stand-in for DomusVox: pairing, export and the stream. */
@@ -23,6 +23,20 @@ async function fakeDomusVox() {
     }
     if (auth !== 'Bearer dvx_key') {
       res.writeHead(401).end();
+      return;
+    }
+    if (req.method === 'POST' && req.url === '/api/export/actions') {
+      let body = '';
+      req.on('data', (c) => (body += c));
+      req.on('end', () => {
+        const data = JSON.parse(body);
+        const status =
+          data.action === 'maintenance_done' ? (data.entry === 'smoke' ? 200 : 404)
+          : data.action === 'tablet_command' ? (data.command === 'wake' ? 202 : 409)
+          : 403;
+        res.writeHead(status, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(status < 300 ? { ok: data.action } : { error: 'No.' }));
+      });
       return;
     }
     if (req.url === '/api/export') {
@@ -104,6 +118,31 @@ test('a removed hub reports auth_failed and stops trying', async () => {
     await failed;
   } finally {
     client.stop();
+    await dv.close();
+  }
+});
+
+test('asks DomusVox to act and names why it refused (#537)', async () => {
+  const dv = await fakeDomusVox();
+  const config = { url: dv.url, key: 'dvx_key' };
+  try {
+    assert.deepEqual(await act(config, { action: 'maintenance_done', entry: 'smoke' }), {
+      ok: 'maintenance_done',
+    });
+    await assert.rejects(act(config, { action: 'maintenance_done', entry: 'nope' }), { code: 'not_found' });
+    assert.deepEqual(await act(config, { action: 'tablet_command', tablet: 't1', command: 'wake' }), {
+      ok: 'tablet_command',
+    });
+    await assert.rejects(act(config, { action: 'tablet_command', tablet: 't1', command: 'reload' }), {
+      code: 'offline',
+    });
+    await assert.rejects(act(config, { action: 'tablet_start_view', tablet: 't1', view: '3d' }), {
+      code: 'forbidden',
+    });
+    await assert.rejects(act({ ...config, key: 'dvx_wrong' }, { action: 'maintenance_done' }), {
+      code: 'auth_failed',
+    });
+  } finally {
     await dv.close();
   }
 });

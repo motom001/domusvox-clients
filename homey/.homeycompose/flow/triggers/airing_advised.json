@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Airing is advised",
+    "de": "Lüften wird empfohlen"
+  },
+  "hint": {
+    "en": "The room is humid and no fan runs: air now.",
+    "de": "Der Raum ist feucht und kein Lüfter läuft: jetzt lüften."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=room"
+    }
+  ]
+}

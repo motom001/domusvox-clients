@@ -12,6 +12,10 @@ export class LiveDevice extends Homey.Device {
   };
 
   async onInit() {
+    // Devices added before an update get the capabilities the update brought.
+    for (const capability of this.driver.manifest?.capabilities ?? []) {
+      if (!this.hasCapability(capability)) await this.addCapability(capability).catch(this.error);
+    }
     // A new pairing makes a new client: follow that one.
     this.homey.app.on('client', this.#refollow);
     this.#follow();

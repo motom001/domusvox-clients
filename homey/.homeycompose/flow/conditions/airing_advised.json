@@ -1,0 +1,13 @@
+{
+  "title": {
+    "en": "Airing !{{is|is not}} advised",
+    "de": "Lüften !{{wird|wird nicht}} empfohlen"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=room"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Mould risk",
+    "de": "Schimmelrisiko"
+  },
+  "getable": true,
+  "setable": false,
+  "values": [
+    {
+      "id": "none",
+      "title": {
+        "en": "None",
+        "de": "Keins"
+      }
+    },
+    {
+      "id": "watch",
+      "title": {
+        "en": "Keep an eye on it",
+        "de": "Im Blick behalten"
+      }
+    },
+    {
+      "id": "risk",
+      "title": {
+        "en": "Risk",
+        "de": "Risiko"
+      }
+    }
+  ],
+  "uiComponent": "sensor",
+  "icon": "/assets/capability.svg"
+}

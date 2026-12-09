@@ -8,8 +8,8 @@
  */
 import Homey from 'homey';
 
-import { DomusVoxClient, exportNow, pair } from './lib/client.js';
-import { languageOf, normalizeUrl } from './lib/model.js';
+import { act, DomusVoxClient, exportNow, pair } from './lib/client.js';
+import { languageOf, maintenanceOf, normalizeUrl } from './lib/model.js';
 
 export default class DomusVoxApp extends Homey.App {
   /** @type {DomusVoxClient | null} */
@@ -22,6 +22,26 @@ export default class DomusVoxApp extends Homey.App {
     this.homey.flow.getConditionCard('something_open').registerRunListener(
       async ({ device }) => device.getCapabilityValue('alarm_contact') === true,
     );
+    this.homey.flow.getConditionCard('airing_advised').registerRunListener(
+      async ({ device }) => device.getCapabilityValue('domusvox_airing') === 'air_now',
+    );
+    const maintenanceDone = this.homey.flow.getActionCard('maintenance_done');
+    maintenanceDone.registerArgumentAutocompleteListener('entry', async (query) => {
+      const wanted = String(query ?? '').toLowerCase();
+      return maintenanceOf(this.client?.entries ?? new Map(), this.language)
+        .filter((entry) => entry.name.toLowerCase().includes(wanted))
+        .map((entry) => ({
+          id: entry.id,
+          name: entry.name,
+          ...(entry.next && { description: entry.next }),
+        }));
+    });
+    maintenanceDone.registerRunListener(async ({ entry }) => {
+      await this.act({ action: 'maintenance_done', entry: entry.id }, 'switch');
+    });
+    this.homey.flow.getActionCard('tablet_command').registerRunListener(async ({ device, command }) => {
+      await this.act({ action: 'tablet_command', tablet: device.tablet, command }, 'switch');
+    });
     const config = this.config();
     if (config) this.connect(config);
     this.log('DomusVox has been initialized');
@@ -50,6 +70,21 @@ export default class DomusVoxApp extends Homey.App {
     this.client.on('auth_failed', () => this.error('DomusVox no longer knows this Homey; pair the house again'));
     this.client.start();
     this.emit('client');
+  }
+
+  /**
+   * Asks DomusVox to do something; a refusal becomes an error in Homey's
+   * language. `role` is the role the hub needs, for the hint.
+   */
+  async act(body, role) {
+    const config = this.config();
+    if (!config) throw new Error(this.homey.__('pair.notPaired'));
+    try {
+      return await act(config, body);
+    } catch (err) {
+      const code = err?.code ?? 'cannot_connect';
+      throw new Error(this.homey.__(`action.error.${code}`, { role: this.homey.__(`role.${role}`) }));
+    }
   }
 
   /**

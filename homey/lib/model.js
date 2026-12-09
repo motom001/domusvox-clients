@@ -19,13 +19,28 @@ export const HOUSE_CAPABILITIES = {
   'house.lights_on': 'domusvox_lights_on',
   'house.unavailable': 'domusvox_unavailable',
   'house.maintenance_due': 'domusvox_maintenance_due',
+  'house.rooms_to_air': 'domusvox_rooms_to_air',
+  'house.mould_risk_rooms': 'domusvox_mould_risk_rooms',
 };
 
 /** Room values ("room.<id>.<quantity>") → capabilities of a room device. */
 export const ROOM_CAPABILITIES = {
   open: 'domusvox_open',
   lights_on: 'domusvox_lights_on',
+  airing: 'domusvox_airing',
+  mould: 'domusvox_mould',
 };
+
+/** Tablet values ("tablet.<id>.<quantity>") → capabilities of a tablet device. */
+export const TABLET_CAPABILITIES = {
+  online: 'domusvox_online',
+  battery: 'measure_battery',
+  start_view: 'domusvox_start_view',
+};
+
+/** What a hub may send to a tablet (POST /api/export/actions, tablet_command). */
+export const TABLET_COMMANDS = ['reload', 'start', 'wake'];
+export const TABLET_VIEWS = ['plan', '3d', 'list'];
 
 /** The entries of an "entries" event or of GET /api/export, by key. */
 export function entriesByKey(raw) {
@@ -105,6 +120,45 @@ export function roomValues(entries, roomId) {
     values[capability] = valueOf(entries.get(`room.${roomId}.${quantity}`));
   }
   return values;
+}
+
+/** The tablets DomusVox shares, by name. */
+export function tabletsOf(entries) {
+  const tablets = new Map();
+  for (const entry of entries.values()) {
+    if (entry.subject?.kind === 'tablet' && !tablets.has(entry.subject.id)) {
+      tablets.set(entry.subject.id, String(entry.subject.name ?? '') || entry.subject.id);
+    }
+  }
+  return [...tablets].map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** The capability values of a tablet device. */
+export function tabletValues(entries, tabletId) {
+  const values = {};
+  for (const [quantity, capability] of Object.entries(TABLET_CAPABILITIES)) {
+    values[capability] = valueOf(entries.get(`tablet.${tabletId}.${quantity}`));
+  }
+  return values;
+}
+
+/** Whether DomusVox still shares this tablet. */
+export const hasTablet = (entries, tabletId) => entries.has(`tablet.${tabletId}.online`);
+
+/** The maintenance entries, soonest first: { id, name, next, status }. */
+export function maintenanceOf(entries, language) {
+  const found = [];
+  for (const entry of entries.values()) {
+    if (entry.quantity !== 'maintenance_next' || entry.subject?.kind !== 'maintenance') continue;
+    const id = entry.subject.id;
+    found.push({
+      id,
+      name: nameIn(entry.subject.name, language) || id,
+      next: typeof entry.value === 'string' ? entry.value : null,
+      status: entries.get(`maintenance.${id}.status`)?.value ?? null,
+    });
+  }
+  return found.sort((a, b) => (a.next ?? '9999').localeCompare(b.next ?? '9999') || a.name.localeCompare(b.name));
 }
 
 /** Whether DomusVox still shares anything about this room. */
