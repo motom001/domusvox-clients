@@ -1,0 +1,34 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Start view",
+    "de": "Startansicht"
+  },
+  "getable": true,
+  "setable": true,
+  "values": [
+    {
+      "id": "plan",
+      "title": {
+        "en": "Floor plan",
+        "de": "Grundriss"
+      }
+    },
+    {
+      "id": "3d",
+      "title": {
+        "en": "3D",
+        "de": "3D"
+      }
+    },
+    {
+      "id": "list",
+      "title": {
+        "en": "List",
+        "de": "Liste"
+      }
+    }
+  ],
+  "uiComponent": "picker",
+  "icon": "/assets/capability.svg"
+}

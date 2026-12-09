@@ -1,0 +1,27 @@
+{
+  "title": {
+    "en": "Mould risk appeared",
+    "de": "Schimmelrisiko ist aufgetreten"
+  },
+  "tokens": [
+    {
+      "name": "level",
+      "type": "string",
+      "title": {
+        "en": "Level",
+        "de": "Stufe"
+      },
+      "example": {
+        "en": "Risk",
+        "de": "Risiko"
+      }
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=room"
+    }
+  ]
+}

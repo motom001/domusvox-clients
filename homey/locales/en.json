@@ -13,7 +13,8 @@
       "invalid_code": "This code is wrong or was used already. Show a new one in DomusVox.",
       "no_such_home": "DomusVox has several homes, or none with this id. Enter the id of one.",
       "auth_failed": "DomusVox did not accept this Homey. Show a new code in DomusVox."
-    }
+    },
+    "houseFirstTablets": "Add the house first: it pairs Homey with DomusVox. Then the tablets appear here."
   },
   "device": {
     "houseName": "DomusVox {{home}}",
@@ -24,5 +25,22 @@
   "status": {
     "ok": "All fine",
     "attention": "Needs a look"
+  },
+  "mould": {
+    "watch": "Keep an eye on it",
+    "risk": "Risk"
+  },
+  "role": {
+    "switch": "Switch",
+    "setup": "Set up"
+  },
+  "action": {
+    "error": {
+      "forbidden": "DomusVox does not allow this for Homey. Pair Homey in the Workbench with the role {{role}}.",
+      "offline": "This tablet is not online.",
+      "not_found": "DomusVox no longer knows this.",
+      "auth_failed": "DomusVox no longer knows this Homey. Repair the house device with a new code.",
+      "cannot_connect": "DomusVox is out of reach."
+    }
   }
 }

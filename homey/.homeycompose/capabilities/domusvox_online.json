@@ -1,0 +1,20 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Online",
+    "de": "Online"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Online",
+    "de": "Online"
+  },
+  "insightsTitleFalse": {
+    "en": "Offline",
+    "de": "Offline"
+  },
+  "icon": "/assets/capability.svg"
+}

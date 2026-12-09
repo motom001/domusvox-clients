@@ -4,9 +4,18 @@
     "de": "Raum"
   },
   "class": "sensor",
-  "capabilities": ["domusvox_open", "domusvox_lights_on"],
-  "platforms": ["local"],
-  "connectivity": ["lan"],
+  "capabilities": [
+    "domusvox_open",
+    "domusvox_lights_on",
+    "domusvox_airing",
+    "domusvox_mould"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
   "images": {
     "small": "{{driverAssetsPath}}/images/small.png",
     "large": "{{driverAssetsPath}}/images/large.png",

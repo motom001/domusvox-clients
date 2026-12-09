@@ -1,0 +1,41 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Airing",
+    "de": "Lüften"
+  },
+  "getable": true,
+  "setable": false,
+  "values": [
+    {
+      "id": "none",
+      "title": {
+        "en": "Not needed",
+        "de": "Nicht nötig"
+      }
+    },
+    {
+      "id": "air_now",
+      "title": {
+        "en": "Air now",
+        "de": "Jetzt lüften"
+      }
+    },
+    {
+      "id": "fan_running",
+      "title": {
+        "en": "Fan running",
+        "de": "Lüfter läuft"
+      }
+    },
+    {
+      "id": "fan_helping",
+      "title": {
+        "en": "Fan helping",
+        "de": "Lüfter hilft"
+      }
+    }
+  ],
+  "uiComponent": "sensor",
+  "icon": "/assets/capability.svg"
+}

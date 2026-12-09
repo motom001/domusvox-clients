@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "de.domusvox",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "esm": true,
@@ -40,6 +40,24 @@
     "triggers": [
       {
         "title": {
+          "en": "Airing is advised",
+          "de": "Lüften wird empfohlen"
+        },
+        "hint": {
+          "en": "The room is humid and no fan runs: air now.",
+          "de": "Der Raum ist feucht und kein Lüfter läuft: jetzt lüften."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=room"
+          }
+        ],
+        "id": "airing_advised"
+      },
+      {
+        "title": {
           "en": "Maintenance became due",
           "de": "Eine Wartung ist fällig geworden"
         },
@@ -62,6 +80,34 @@
           }
         ],
         "id": "maintenance_became_due"
+      },
+      {
+        "title": {
+          "en": "Mould risk appeared",
+          "de": "Schimmelrisiko ist aufgetreten"
+        },
+        "tokens": [
+          {
+            "name": "level",
+            "type": "string",
+            "title": {
+              "en": "Level",
+              "de": "Stufe"
+            },
+            "example": {
+              "en": "Risk",
+              "de": "Risiko"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=room"
+          }
+        ],
+        "id": "mould_risk"
       },
       {
         "title": {
@@ -93,6 +139,20 @@
       }
     ],
     "conditions": [
+      {
+        "title": {
+          "en": "Airing !{{is|is not}} advised",
+          "de": "Lüften !{{wird|wird nicht}} empfohlen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=room"
+          }
+        ],
+        "id": "airing_advised"
+      },
       {
         "title": {
           "en": "Something !{{is|is not}} open",
@@ -149,6 +209,87 @@
         ],
         "id": "status_is"
       }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Mark maintenance done",
+          "de": "Wartung als erledigt melden"
+        },
+        "titleFormatted": {
+          "en": "Mark [[entry]] done today",
+          "de": "[[entry]] heute als erledigt melden"
+        },
+        "hint": {
+          "en": "DomusVox notes it and works out the next date. The hub needs the role Switch.",
+          "de": "DomusVox trägt es ein und rechnet den nächsten Termin aus. Die Zentrale braucht die Rolle Schalten."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=house"
+          },
+          {
+            "type": "autocomplete",
+            "name": "entry",
+            "placeholder": {
+              "en": "Maintenance",
+              "de": "Wartung"
+            }
+          }
+        ],
+        "id": "maintenance_done"
+      },
+      {
+        "title": {
+          "en": "Send the tablet a command",
+          "de": "Dem Tablet einen Befehl schicken"
+        },
+        "titleFormatted": {
+          "en": "[[command]] the tablet",
+          "de": "Tablet: [[command]]"
+        },
+        "hint": {
+          "en": "Only for a tablet that is online. The hub needs the role Switch.",
+          "de": "Nur für ein Tablet, das online ist. Die Zentrale braucht die Rolle Schalten."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tablet"
+          },
+          {
+            "type": "dropdown",
+            "name": "command",
+            "values": [
+              {
+                "id": "wake",
+                "title": {
+                  "en": "Wake",
+                  "de": "Aufwecken"
+                }
+              },
+              {
+                "id": "reload",
+                "title": {
+                  "en": "Reload",
+                  "de": "Neu laden"
+                }
+              },
+              {
+                "id": "start",
+                "title": {
+                  "en": "Back to start",
+                  "de": "Zurück zum Start"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "tablet_command"
+      }
     ]
   },
   "drivers": [
@@ -168,7 +309,9 @@
         "domusvox_lights_on",
         "domusvox_unavailable",
         "domusvox_maintenance_due",
-        "domusvox_next_maintenance"
+        "domusvox_next_maintenance",
+        "domusvox_rooms_to_air",
+        "domusvox_mould_risk_rooms"
       ],
       "capabilitiesOptions": {
         "alarm_contact": {
@@ -231,7 +374,9 @@
       "class": "sensor",
       "capabilities": [
         "domusvox_open",
-        "domusvox_lights_on"
+        "domusvox_lights_on",
+        "domusvox_airing",
+        "domusvox_mould"
       ],
       "platforms": [
         "local"
@@ -258,9 +403,92 @@
         }
       ],
       "id": "room"
+    },
+    {
+      "name": {
+        "en": "Tablet",
+        "de": "Tablet"
+      },
+      "class": "other",
+      "capabilities": [
+        "domusvox_online",
+        "measure_battery",
+        "domusvox_start_view"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/tablet/assets/images/small.png",
+        "large": "/drivers/tablet/assets/images/large.png",
+        "xlarge": "/drivers/tablet/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "energy": {
+        "batteries": [
+          "INTERNAL"
+        ]
+      },
+      "id": "tablet"
     }
   ],
   "capabilities": {
+    "domusvox_airing": {
+      "type": "enum",
+      "title": {
+        "en": "Airing",
+        "de": "Lüften"
+      },
+      "getable": true,
+      "setable": false,
+      "values": [
+        {
+          "id": "none",
+          "title": {
+            "en": "Not needed",
+            "de": "Nicht nötig"
+          }
+        },
+        {
+          "id": "air_now",
+          "title": {
+            "en": "Air now",
+            "de": "Jetzt lüften"
+          }
+        },
+        {
+          "id": "fan_running",
+          "title": {
+            "en": "Fan running",
+            "de": "Lüfter läuft"
+          }
+        },
+        {
+          "id": "fan_helping",
+          "title": {
+            "en": "Fan helping",
+            "de": "Lüfter hilft"
+          }
+        }
+      ],
+      "uiComponent": "sensor",
+      "icon": "/assets/capability.svg"
+    },
     "domusvox_lights_on": {
       "type": "number",
       "title": {
@@ -289,6 +517,54 @@
       "insights": true,
       "icon": "/assets/capability.svg"
     },
+    "domusvox_mould": {
+      "type": "enum",
+      "title": {
+        "en": "Mould risk",
+        "de": "Schimmelrisiko"
+      },
+      "getable": true,
+      "setable": false,
+      "values": [
+        {
+          "id": "none",
+          "title": {
+            "en": "None",
+            "de": "Keins"
+          }
+        },
+        {
+          "id": "watch",
+          "title": {
+            "en": "Keep an eye on it",
+            "de": "Im Blick behalten"
+          }
+        },
+        {
+          "id": "risk",
+          "title": {
+            "en": "Risk",
+            "de": "Risiko"
+          }
+        }
+      ],
+      "uiComponent": "sensor",
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_mould_risk_rooms": {
+      "type": "number",
+      "title": {
+        "en": "Rooms with mould risk",
+        "de": "Räume mit Schimmelrisiko"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 0,
+      "min": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capability.svg"
+    },
     "domusvox_next_maintenance": {
       "type": "string",
       "title": {
@@ -298,6 +574,26 @@
       "getable": true,
       "setable": false,
       "uiComponent": "sensor",
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_online": {
+      "type": "boolean",
+      "title": {
+        "en": "Online",
+        "de": "Online"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Online",
+        "de": "Online"
+      },
+      "insightsTitleFalse": {
+        "en": "Offline",
+        "de": "Offline"
+      },
       "icon": "/assets/capability.svg"
     },
     "domusvox_open": {
@@ -354,6 +650,54 @@
       "min": 0,
       "uiComponent": "sensor",
       "insights": true,
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_rooms_to_air": {
+      "type": "number",
+      "title": {
+        "en": "Rooms to air",
+        "de": "Räume zum Lüften"
+      },
+      "getable": true,
+      "setable": false,
+      "decimals": 0,
+      "min": 0,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capability.svg"
+    },
+    "domusvox_start_view": {
+      "type": "enum",
+      "title": {
+        "en": "Start view",
+        "de": "Startansicht"
+      },
+      "getable": true,
+      "setable": true,
+      "values": [
+        {
+          "id": "plan",
+          "title": {
+            "en": "Floor plan",
+            "de": "Grundriss"
+          }
+        },
+        {
+          "id": "3d",
+          "title": {
+            "en": "3D",
+            "de": "3D"
+          }
+        },
+        {
+          "id": "list",
+          "title": {
+            "en": "List",
+            "de": "Liste"
+          }
+        }
+      ],
+      "uiComponent": "picker",
       "icon": "/assets/capability.svg"
     },
     "domusvox_status": {

@@ -14,7 +14,7 @@ const STALE_MS = 90_000;
 export class DomusVoxError extends Error {
   constructor(code, message) {
     super(message ?? code);
-    this.code = code; // cannot_connect | invalid_code | auth_failed | no_such_home
+    this.code = code; // cannot_connect | invalid_code | auth_failed | no_such_home | forbidden | offline | not_found
   }
 }
 
@@ -59,6 +59,28 @@ export async function exportNow({ url, key, home }) {
   );
   const data = await res.json();
   return { home: String(data.home ?? home ?? ''), entries: entriesByKey(data.entries) };
+}
+
+/**
+ * Asks DomusVox to do something (#537): mark maintenance done, send a tablet
+ * a command, set where a tablet opens. Throws DomusVoxError with the code
+ * forbidden (the hub's role does not allow it), offline, not_found,
+ * auth_failed or cannot_connect.
+ */
+export async function act({ url, key, home }, body) {
+  const query = home ? `?home=${encodeURIComponent(home)}` : '';
+  const res = await request(`${url}/api/export/actions${query}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (res.status === 401) throw new DomusVoxError('auth_failed');
+  if (res.status === 403) throw new DomusVoxError('forbidden');
+  if (res.status === 404) throw new DomusVoxError('not_found');
+  if (res.status === 409) throw new DomusVoxError('offline');
+  if (!res.ok) throw new DomusVoxError('cannot_connect', `HTTP ${res.status}`);
+  return res.json();
 }
 
 /**
