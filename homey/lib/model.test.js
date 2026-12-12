@@ -82,6 +82,8 @@ test('server-sent events', () => {
 test('address, code and language', () => {
   assert.equal(normalizeUrl(' domusvox.local:4173/ '), 'http://domusvox.local:4173');
   assert.equal(normalizeUrl('https://dv.example'), 'https://dv.example');
+  assert.equal(normalizeUrl('http://dv.example///'), 'http://dv.example');
+  assert.equal(normalizeUrl('/'.repeat(100000) + 'x'), `http://${'/'.repeat(100000)}x`);
   assert.equal(normalizeCode('abcd-efgh '), 'ABCDEFGH');
   assert.equal(languageOf('de'), 'de');
   assert.equal(languageOf('nl'), 'en');
