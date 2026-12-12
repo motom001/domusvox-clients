@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "de.domusvox",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "esm": true,
@@ -14,8 +14,28 @@
     "de": "DomusVox"
   },
   "description": {
-    "en": "Homes speak human: what DomusVox works out about your home, in Homey",
-    "de": "Homes speak human: was DomusVox über dein Zuhause herausfindet, in Homey"
+    "en": "Know what your home needs, before you have to ask",
+    "de": "Wissen, was dein Zuhause braucht, bevor du fragen musst"
+  },
+  "tags": {
+    "en": [
+      "digital twin",
+      "house status",
+      "airing",
+      "mould",
+      "maintenance",
+      "wall tablet",
+      "windows open"
+    ],
+    "de": [
+      "digitaler Zwilling",
+      "Hausstatus",
+      "Lüften",
+      "Schimmel",
+      "Wartung",
+      "Wand-Tablet",
+      "Fenster offen"
+    ]
   },
   "category": [
     "tools"
