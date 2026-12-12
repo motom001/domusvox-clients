@@ -195,7 +195,11 @@ export class SseParser {
 
 /** "domusvox.local:4173/" → "http://domusvox.local:4173". */
 export function normalizeUrl(url) {
-  let clean = String(url ?? '').trim().replace(/\/+$/u, '');
+  let clean = String(url ?? '').trim();
+  // Trim trailing slashes without a regex: /\/+$/ backtracks quadratically on long slash runs.
+  let end = clean.length;
+  while (end > 0 && clean[end - 1] === '/') end -= 1;
+  clean = clean.slice(0, end);
   if (!clean.includes('://')) clean = `http://${clean}`;
   return clean;
 }
