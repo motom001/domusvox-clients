@@ -6,5 +6,9 @@
   "0.2.1": {
     "en": "Store listing cleaned up: shorter description, own icons and images for house, room and tablet.",
     "de": "Store-Eintrag überarbeitet: kürzere Beschreibung, eigene Symbole und Bilder für Haus, Raum und Tablet."
+  },
+  "0.3.0": {
+    "en": "Homey finds DomusVox in your network by itself. Choose it and let Homey in from DomusVox, no code needed.",
+    "de": "Homey findet DomusVox in deinem Netz von selbst. Wähl es aus und lass Homey in DomusVox ein, ganz ohne Code."
   }
 }

@@ -48,6 +48,48 @@ export async function pair(url, code, home) {
   return data.key;
 }
 
+/**
+ * Asks DomusVox to let this Homey in, without a code: the request waits in
+ * DomusVox's Workbench until someone lets it in. Returns { id, token }.
+ * Throws DomusVoxError no_request when DomusVox is too old for this.
+ */
+export async function requestPairing(url, name) {
+  const res = await request(`${url}/api/pair/hub/request`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name }),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (res.status === 404 || res.status === 405) throw new DomusVoxError('no_request');
+  if (res.status === 429) throw new DomusVoxError('busy');
+  if (!res.ok) throw new DomusVoxError('cannot_connect', `HTTP ${res.status}`);
+  const data = await res.json();
+  if (typeof data?.id !== 'string' || typeof data?.token !== 'string') {
+    throw new DomusVoxError('cannot_connect', 'No request');
+  }
+  return { id: data.id, token: data.token };
+}
+
+/**
+ * What became of a request: { state: 'pending' }, { state: 'approved', key,
+ * home } (the key comes once), or { state: 'denied' | 'expired' }.
+ */
+export async function pairingState(url, { id, token }) {
+  const res = await request(`${url}/api/pair/hub/request/${encodeURIComponent(id)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token }),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (res.status === 202) return { state: 'pending' };
+  if (res.status === 403) return { state: 'denied' };
+  if (res.status === 404 || res.status === 410) return { state: 'expired' };
+  if (!res.ok) throw new DomusVoxError('cannot_connect', `HTTP ${res.status}`);
+  const data = await res.json();
+  if (typeof data?.key !== 'string' || !data.key) throw new DomusVoxError('cannot_connect', 'No key');
+  return { state: 'approved', key: data.key, home: data.tablet?.home };
+}
+
 /** Everything DomusVox shares right now: { home, entries }. */
 export async function exportNow({ url, key, home }) {
   const query = home ? `?home=${encodeURIComponent(home)}` : '';

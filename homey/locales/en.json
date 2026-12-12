@@ -1,6 +1,6 @@
 {
   "pair": {
-    "intro": "In DomusVox, open the Workbench, then Tablets, then Share with the smart home, enter a name (for example \"Homey\") and choose Show code.",
+    "intro": "Enter the address of DomusVox. Leave the code empty and let Homey in from DomusVox, or show a code there: Workbench, then Tablets, then Share with the smart home, then Show code.",
     "url": "Address of DomusVox",
     "code": "Code",
     "home": "Home (optional)",
@@ -12,14 +12,24 @@
       "cannot_connect": "DomusVox does not answer at this address.",
       "invalid_code": "This code is wrong or was used already. Show a new one in DomusVox.",
       "no_such_home": "DomusVox has several homes, or none with this id. Enter the id of one.",
-      "auth_failed": "DomusVox did not accept this Homey. Show a new code in DomusVox."
+      "auth_failed": "DomusVox did not accept this Homey. Show a new code in DomusVox.",
+      "no_request": "This DomusVox cannot let Homey in without a code yet. Enter a code from its Workbench.",
+      "busy": "Several devices are waiting in DomusVox already. Answer them in the Workbench first.",
+      "denied": "DomusVox turned Homey away.",
+      "expired": "Nobody let Homey in within 10 minutes. Try again."
     },
-    "houseFirstTablets": "Add the house first: it pairs Homey with DomusVox. Then the tablets appear here."
+    "houseFirstTablets": "Add the house first: it pairs Homey with DomusVox. Then the tablets appear here.",
+    "foundIntro": "Homey found DomusVox in your network. Choose it, then let Homey in from DomusVox.",
+    "byHand": "Enter the address by hand",
+    "waitingTitle": "Waiting for DomusVox",
+    "waiting": "In DomusVox, open the Workbench, then Tablets, then Share with the smart home. Under Waiting to connect, choose what Homey may do and let it in. This page goes on by itself.",
+    "back": "Back",
+    "codeHint": "Leave it empty to let Homey in from DomusVox instead."
   },
   "device": {
     "houseName": "DomusVox {{home}}",
     "unreachable": "DomusVox is out of reach. Homey keeps trying.",
-    "pairAgain": "DomusVox no longer knows this Homey. Repair the house device with a new code.",
+    "pairAgain": "DomusVox no longer knows this Homey. Repair the house device and let Homey in again.",
     "notShared": "DomusVox no longer shares this."
   },
   "status": {
