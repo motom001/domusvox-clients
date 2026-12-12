@@ -1,5 +1,22 @@
-<!-- Pairing with DomusVox: its address and the code from its Workbench. Also used to pair again (repair). -->
-<form id="pair" class="homey-form" autocomplete="off">
+<!--
+  Pairing with DomusVox, also used to pair again (repair). Homey offers the
+  DomusVox it found in the network; choosing one asks to be let in, and this
+  view waits until someone lets Homey in from DomusVox's Workbench. By hand:
+  the address, and a code from the Workbench or none (then it waits as well).
+-->
+<div id="found" class="homey-form" hidden>
+  <p class="homey-form-group" data-i18n="pair.foundIntro"></p>
+  <div id="found-list" class="homey-form-group"></div>
+  <button class="homey-button-transparent-full" id="by-hand" type="button" data-i18n="pair.byHand"></button>
+</div>
+
+<div id="waiting" class="homey-form" hidden>
+  <p class="homey-form-group" data-i18n="pair.waitingTitle" style="font-weight: bold"></p>
+  <p class="homey-form-group" data-i18n="pair.waiting"></p>
+  <button class="homey-button-transparent-full" id="stop-waiting" type="button" data-i18n="pair.back"></button>
+</div>
+
+<form id="pair" class="homey-form" autocomplete="off" hidden>
   <p class="homey-form-group" data-i18n="pair.intro"></p>
   <div class="homey-form-group">
     <label class="homey-form-label" for="url" data-i18n="pair.url"></label>
@@ -7,42 +24,142 @@
   </div>
   <div class="homey-form-group">
     <label class="homey-form-label" for="code" data-i18n="pair.code"></label>
-    <input class="homey-form-input" id="code" type="text" placeholder="ABCD-EFGH" autocapitalize="characters" required />
+    <input class="homey-form-input" id="code" type="text" placeholder="ABCD-EFGH" autocapitalize="characters" />
+    <p class="homey-form-hint" data-i18n="pair.codeHint"></p>
   </div>
   <div class="homey-form-group">
     <label class="homey-form-label" for="home" data-i18n="pair.home"></label>
     <input class="homey-form-input" id="home" type="text" />
     <p class="homey-form-hint" data-i18n="pair.homeHint"></p>
   </div>
-  <p id="error" class="homey-form-group" role="alert" style="color: var(--homey-color-danger, #d32f2f)"></p>
   <button class="homey-button-primary-full" id="go" type="submit" data-i18n="pair.connect"></button>
 </form>
+
+<p id="error" class="homey-form-group" role="alert" style="color: var(--homey-color-danger, #d32f2f)"></p>
+
 <script type="text/javascript">
   (function () {
+    var ASK_EVERY_MS = 3000;
     var form = document.getElementById('pair');
     var error = document.getElementById('error');
     var go = document.getElementById('go');
+    var timer = null;
+
+    function show(id) {
+      ['found', 'waiting', 'pair'].forEach(function (part) {
+        document.getElementById(part).hidden = part !== id;
+      });
+    }
+    function fail(text) {
+      error.textContent = text || Homey.__('pair.error.cannot_connect');
+    }
+    function stop() {
+      if (timer) clearTimeout(timer);
+      timer = null;
+    }
+
+    /** Asks every few seconds whether DomusVox let Homey in. */
+    function wait(request) {
+      show('waiting');
+      function again() {
+        Homey.emit('ask_again', request)
+          .then(function (answer) {
+            if (!timer) return;
+            if (!answer || !answer.ok) {
+              stop();
+              show('pair');
+              fail(answer && answer.error);
+              return;
+            }
+            if (answer.state === 'approved') {
+              stop();
+              Homey.nextView();
+              return;
+            }
+            timer = setTimeout(again, ASK_EVERY_MS);
+          })
+          .catch(function (err) {
+            stop();
+            show('pair');
+            fail(err && err.message);
+          });
+      }
+      timer = setTimeout(again, ASK_EVERY_MS);
+    }
+
+    function ask(url) {
+      error.textContent = '';
+      Homey.emit('ask', { url: url })
+        .then(function (answer) {
+          if (!answer || !answer.ok) {
+            show('pair');
+            document.getElementById('url').value = url;
+            fail(answer && answer.error);
+            return;
+          }
+          wait(answer.request);
+        })
+        .catch(function (err) {
+          fail(err && err.message);
+        });
+    }
+
+    document.getElementById('by-hand').addEventListener('click', function () {
+      show('pair');
+    });
+    document.getElementById('stop-waiting').addEventListener('click', function () {
+      stop();
+      show('pair');
+    });
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       error.textContent = '';
+      var url = document.getElementById('url').value;
+      var code = document.getElementById('code').value.trim();
+      if (!code) {
+        ask(url);
+        return;
+      }
       go.disabled = true;
-      Homey.emit('pair', {
-        url: document.getElementById('url').value,
-        code: document.getElementById('code').value,
-        home: document.getElementById('home').value.trim(),
-      })
+      Homey.emit('pair', { url: url, code: code, home: document.getElementById('home').value.trim() })
         .then(function (result) {
           go.disabled = false;
           if (!result || !result.ok) {
-            error.textContent = (result && result.error) || Homey.__('pair.error.cannot_connect');
+            fail(result && result.error);
             return;
           }
           Homey.nextView();
         })
         .catch(function (err) {
           go.disabled = false;
-          error.textContent = err && err.message ? err.message : String(err);
+          fail(err && err.message);
         });
     });
+
+    // What Homey found in the network; nothing found: straight to the address.
+    Homey.emit('found')
+      .then(function (found) {
+        if (!found || found.length === 0) {
+          show('pair');
+          return;
+        }
+        var list = document.getElementById('found-list');
+        found.forEach(function (server) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'homey-button-primary-full';
+          button.style.marginBottom = '0.5em';
+          button.textContent = server.name + ' (' + server.url.replace('http://', '') + ')';
+          button.addEventListener('click', function () {
+            ask(server.url);
+          });
+          list.appendChild(button);
+        });
+        show('found');
+      })
+      .catch(function () {
+        show('pair');
+      });
   })();
 </script>

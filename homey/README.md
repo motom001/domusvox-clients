@@ -22,13 +22,15 @@ The text in the App Store comes from `README.txt` and `README.de.txt`.
 
 ## Pair
 
-1. In DomusVox, open the **Workbench → Tablets → Share with the smart home**, enter a name (for example "Homey") and choose **Show code**.
-2. In Homey, add a device: **DomusVox → House**. Enter DomusVox's address (for example `http://192.168.1.20:8080`) and the code. The code works once; Homey gets its own key.
+1. In Homey, add a device: **DomusVox → House**. Homey offers the DomusVox it found in the network; choose it.
+2. In DomusVox, open the **Workbench → Tablets → Share with the smart home**. Under **Waiting to connect**, choose *Read* or *Read and act* and **Let in**. The page in Homey goes on by itself.
 3. Then add **DomusVox → Room** for each room and **DomusVox → Tablet** for each tablet you want.
+
+Finding DomusVox needs mDNS: in Docker, DomusVox runs with `network_mode: host`. If Homey finds nothing, choose **Enter the address by hand**: the address alone waits to be let in the same way, or add a code from **Show code** in the Workbench (also for DomusVox before #749).
 
 The hub gets a role in the Workbench, like a tablet. With *View* Homey only reads. *Switch* also allows marking maintenance done and sending tablets a command, and *Set up* also allows changing a tablet's start view.
 
-If the hub is removed in the Workbench, the devices say so; **repair** the house device with a new code.
+If the hub is removed in the Workbench, the devices say so; **repair** the house device and let Homey in again.
 
 ## Flows
 

@@ -1,3 +1,3 @@
 DomusVox is a digital twin of your home that runs in your own network. This app brings what it works out into Homey: whether something is still open before you leave, which maintenance is due, which rooms should be aired and where mould could grow. You get one device for the house, one for each room and one for each wall tablet, with flow cards to react to these changes.
 
-Only DomusVox's own results come in, so sensors it already reads from Homey never show up twice. Pairing works like a hallway tablet, with a one-time code from the DomusVox Workbench, and values update the moment they change.
+Homey finds DomusVox in your network by itself, and you decide in DomusVox what Homey may do. Only DomusVox's own results come in, so sensors it already reads from Homey never show up twice, and values update the moment they change.

@@ -8,7 +8,7 @@
  */
 import Homey from 'homey';
 
-import { act, DomusVoxClient, exportNow, pair } from './lib/client.js';
+import { act, DomusVoxClient, exportNow, pair, pairingState, requestPairing } from './lib/client.js';
 import { languageOf, maintenanceOf, normalizeUrl } from './lib/model.js';
 
 export default class DomusVoxApp extends Homey.App {
@@ -94,7 +94,38 @@ export default class DomusVoxApp extends Homey.App {
   async pairWith(url, code, home) {
     const address = normalizeUrl(url);
     const key = await pair(address, code, home || undefined);
-    const now = await exportNow({ url: address, key, home: home || undefined });
+    return this.keep(address, key, home || undefined);
+  }
+
+  /**
+   * Asks DomusVox to let this Homey in, without a code (found by itself, or
+   * an address without a code). Returns the request for askAgain().
+   */
+  async askToPair(url) {
+    const address = normalizeUrl(url);
+    let name = 'Homey';
+    try {
+      name = (await this.homey.cloud.getHomeyName()) || name;
+    } catch {
+      // Older Homeys do not say their name; "Homey" is enough to recognise it.
+    }
+    const request = await requestPairing(address, name);
+    return { url: address, ...request };
+  }
+
+  /**
+   * Asks once what became of a request. Once DomusVox let this Homey in,
+   * keeps the key and connects: { state: 'approved', home, entries }.
+   */
+  async askAgain({ url, id, token }) {
+    const answer = await pairingState(url, { id, token });
+    if (answer.state !== 'approved') return answer;
+    return { state: 'approved', ...(await this.keep(url, answer.key, answer.home)) };
+  }
+
+  /** Reads once to learn the home, keeps the connection and starts listening. */
+  async keep(address, key, home) {
+    const now = await exportNow({ url: address, key, home });
     this.homey.settings.set('url', address);
     this.homey.settings.set('key', key);
     this.homey.settings.set('home', now.home);

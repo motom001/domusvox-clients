@@ -1,6 +1,6 @@
 {
   "pair": {
-    "intro": "Öffne in DomusVox die Werkbank, dann Tablets, dann „An die Hausautomation weitergeben“, gib einen Namen ein (zum Beispiel „Homey“) und wähle „Code anzeigen“.",
+    "intro": "Gib die Adresse von DomusVox ein. Lass den Code leer und lass Homey in DomusVox ein, oder lass dir dort einen Code anzeigen: Werkbank, dann Tablets, dann „An die Hausautomation weitergeben“, dann „Code anzeigen“.",
     "url": "Adresse von DomusVox",
     "code": "Code",
     "home": "Zuhause (optional)",
@@ -12,14 +12,24 @@
       "cannot_connect": "DomusVox antwortet unter dieser Adresse nicht.",
       "invalid_code": "Der Code stimmt nicht oder wurde schon benutzt. Lass dir in DomusVox einen neuen anzeigen.",
       "no_such_home": "DomusVox hat mehrere Zuhause oder keins mit dieser Kennung. Gib die Kennung eines Zuhauses ein.",
-      "auth_failed": "DomusVox hat dieses Homey nicht angenommen. Lass dir in DomusVox einen neuen Code anzeigen."
+      "auth_failed": "DomusVox hat dieses Homey nicht angenommen. Lass dir in DomusVox einen neuen Code anzeigen.",
+      "no_request": "Dieses DomusVox kann Homey noch nicht ohne Code einlassen. Gib einen Code aus seiner Werkbank ein.",
+      "busy": "In DomusVox warten schon mehrere Geräte. Beantworte sie zuerst in der Werkbank.",
+      "denied": "DomusVox hat Homey abgewiesen.",
+      "expired": "Niemand hat Homey innerhalb von 10 Minuten eingelassen. Versuch es noch einmal."
     },
-    "houseFirstTablets": "Füge zuerst das Haus hinzu: Es koppelt Homey mit DomusVox. Danach erscheinen hier die Tablets."
+    "houseFirstTablets": "Füge zuerst das Haus hinzu: Es koppelt Homey mit DomusVox. Danach erscheinen hier die Tablets.",
+    "foundIntro": "Homey hat DomusVox in deinem Netz gefunden. Wähl es aus und lass Homey dann in DomusVox ein.",
+    "byHand": "Adresse von Hand eingeben",
+    "waitingTitle": "Wartet auf DomusVox",
+    "waiting": "Öffne in DomusVox die Werkbank, dann Tablets, dann „An die Hausautomation weitergeben“. Wähl unter „Wartet auf Verbindung“, was Homey darf, und lass es ein. Diese Seite geht von selbst weiter.",
+    "back": "Zurück",
+    "codeHint": "Leer lassen, um Homey stattdessen in DomusVox einzulassen."
   },
   "device": {
     "houseName": "DomusVox {{home}}",
     "unreachable": "DomusVox ist nicht erreichbar. Homey versucht es weiter.",
-    "pairAgain": "DomusVox kennt dieses Homey nicht mehr. Repariere das Haus-Gerät mit einem neuen Code.",
+    "pairAgain": "DomusVox kennt dieses Homey nicht mehr. Repariere das Haus-Gerät und lass Homey wieder ein.",
     "notShared": "DomusVox teilt das nicht mehr."
   },
   "status": {

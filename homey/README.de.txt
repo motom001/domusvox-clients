@@ -1,3 +1,3 @@
 DomusVox ist ein digitaler Zwilling deines Zuhauses, der in deinem eigenen Netz läuft. Diese App bringt seine Ergebnisse in Homey: ob vor dem Gehen noch etwas offen ist, welche Wartung fällig ist, welche Räume gelüftet werden sollten und wo Schimmel entstehen könnte. Du bekommst ein Gerät für das Haus, eines je Raum und eines je Wand-Tablet, dazu Flow-Karten, um auf diese Änderungen zu reagieren.
 
-Es kommen nur die eigenen Ergebnisse von DomusVox herein, Sensoren, die es bereits aus Homey liest, erscheinen also nie doppelt. Die Kopplung funktioniert wie bei einem Flur-Tablet mit einem einmaligen Code aus der DomusVox-Werkbank, und Werte kommen sofort an, sobald sie sich ändern.
+Homey findet DomusVox in deinem Netz von selbst, und du entscheidest in DomusVox, was Homey darf. Es kommen nur die eigenen Ergebnisse von DomusVox herein, Sensoren, die es bereits aus Homey liest, erscheinen also nie doppelt, und Werte kommen sofort an, sobald sie sich ändern.
