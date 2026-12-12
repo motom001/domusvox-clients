@@ -4,7 +4,11 @@ The Homey app `de.domusvox` shows what DomusVox works out about the home: the ho
 
 ## Install on your Homey
 
-Until the app is in the Homey App Store, install it with the Homey CLI. This works for a Homey Pro and for Homey Self-Hosted Server:
+Test versions are in the Homey App Store behind a test link: open it and choose **Install**. This works for a Homey Pro and for Homey Self-Hosted Server.
+
+New versions go there without a command line: a pull request raises the version in `.homeycompose/app.json` and adds its changelog to `.homeychangelog.json` (en, de). Once it is merged, the workflow *Publish Homey app* uploads the build. In the [Homey Developer Tools](https://tools.developer.homey.app) choose **Release to Test** for the test link; **Release to Live** goes through Athom's review. The workflow needs the secret `HOMEY_PAT`, the personal access token of the app's owner from <https://tools.developer.homey.app/me>.
+
+For development, the Homey CLI installs it directly:
 
 ```sh
 npm install --global homey
@@ -13,6 +17,8 @@ homey select          # choose your Homey or Self-Hosted Server
 cd homey
 homey app install
 ```
+
+The text in the App Store comes from `README.txt` and `README.de.txt`.
 
 ## Pair
 

@@ -1,0 +1,59 @@
+# Uploads the Homey app to the Homey App Store as a new build, without a command line.
+#
+# Runs when a new version's changelog lands on main (homey/.homeychangelog.json),
+# or by hand: Actions → Publish Homey app → Run workflow. The build then waits in
+# the Homey Developer Tools; "Release to Test" there gives the test link, and only
+# "Release to Live" goes through Athom's review.
+#
+# Needs the repository secret HOMEY_PAT: the personal access token of the app's
+# owner from https://tools.developer.homey.app/me.
+name: Publish Homey app
+
+on:
+  push:
+    branches: [main]
+    paths: ["homey/.homeychangelog.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homey-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Upload to the Homey App Store
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: homey
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Token is set
+        env:
+          HOMEY_PAT: ${{ secrets.HOMEY_PAT }}
+        run: |
+          if [ -z "$HOMEY_PAT" ]; then
+            echo "::error::The secret HOMEY_PAT is missing. Add it under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+      - run: npm test
+      - name: Publish
+        env:
+          HOMEY_HEADLESS: "1"
+          HOMEY_PAT: ${{ secrets.HOMEY_PAT }}
+        run: npx --yes homey@4.6.4 app publish
+      - name: Where to release it
+        run: |
+          id=$(jq -r .id app.json)
+          version=$(jq -r .version app.json)
+          {
+            echo "### Homey app $id $version uploaded"
+            echo
+            echo "Open https://tools.developer.homey.app/apps/app/$id, choose the new build and **Release to Test** for the test link."
+          } >> "$GITHUB_STEP_SUMMARY"
